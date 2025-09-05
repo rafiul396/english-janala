@@ -3,6 +3,12 @@ const putSynonym = (synom) => {
     return newSynom.join(" ");
 }
 
+function pronounceWord(word) {
+  const utterance = new SpeechSynthesisUtterance(word);
+  utterance.lang = "en-EN"; // English
+  window.speechSynthesis.speak(utterance);
+}
+
 const pageLoader = (status) => {
     if(status === true){
         document.getElementById("page-loader").classList.remove("hidden");
@@ -75,7 +81,7 @@ const displayLevelWord = (words) => {
                 <button onclick="loadWordDetail(${word.id})" class="btn bg-[#BADEFF26] hover:bg-[#BADEFF80]">
                     <i class="fa-solid fa-circle-info"></i>
                 </button>
-                <button class="btn bg-[#BADEFF26] hover:bg-[#BADEFF80]">
+                <button onclick="pronounceWord('${word.word}')" class="btn bg-[#BADEFF26] hover:bg-[#BADEFF80]">
                     <i class="fa-solid fa-volume-high"></i>
                 </button>
             </div>
